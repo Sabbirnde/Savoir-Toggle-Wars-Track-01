@@ -19,7 +19,9 @@ The sample preview improved acceptance by **9.31 percentage points** in the 600 
 
 [![Watch the Savoir Track 01 demo on YouTube](https://i.ytimg.com/vi/ZbAGy2sjzio/hqdefault.jpg)](https://youtu.be/ZbAGy2sjzio)
 
-[Watch the demo on YouTube](https://youtu.be/ZbAGy2sjzio) ? [Download the captioned demo video](docs/track-01/savoir-track-01-demo.webm) · [Experiment protocol and measured results](test.md) · [Final Flagsmith export](docs/track-01/flagsmith-final.json) · [Execution plan](Savoir%20Track%2001%20A-B%20test%20execution%20plan.md)
+[![Watch on YouTube](https://img.shields.io/badge/Watch%20on%20YouTube-FF0000?style=for-the-badge&logo=youtube&logoColor=white)](https://youtu.be/ZbAGy2sjzio)
+
+[Download the captioned demo video](docs/track-01/savoir-track-01-demo.webm) · [Experiment protocol and measured results](test.md) · [Final Flagsmith export](docs/track-01/flagsmith-final.json) · [Execution plan](Savoir%20Track%2001%20A-B%20test%20execution%20plan.md)
 
 We also ran 160 variant-blind validation visits in a separate environment. Flagsmith matched the browser ledger and the credible interval crossed zero. [Validation results and evidence](test.md#variant-blind-validation)
 
