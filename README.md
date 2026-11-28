@@ -101,8 +101,8 @@ Unless stated otherwise, start each command block from the repository root.
 ### Step 1 — Clone the repository
 
 ```bash
-git clone https://github.com/Sabbirnde/27-Savoir-Toggle-Ware.git
-cd 27-Savoir-Toggle-Ware
+git clone https://github.com/Sabbirnde/Savoir-Toggle-Wars-Track-01.git
+cd Savoir-Toggle-Wars-Track-01
 ```
 
 ---
