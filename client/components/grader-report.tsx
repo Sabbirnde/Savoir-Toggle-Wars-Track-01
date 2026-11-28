@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import {
   AlertTriangle,
@@ -23,6 +23,7 @@ import {
   Sparkles,
 } from "lucide-react";
 import type { GraderReportData, GradeLetter } from "../lib/types";
+import { initializeMonitoringCta, recordGraderExposure, recordMonitoringCtaClick } from "../lib/grader-flagsmith";
 
 const GRADE_STYLES: Record<GradeLetter, { bg: string; text: string; border: string; desc: string }> = {
   A: { bg: "rgba(16, 185, 129, 0.12)", text: "#10b981", border: "rgba(16, 185, 129, 0.4)", desc: "Leader (85-100)" },
@@ -61,6 +62,60 @@ export function GraderReport({
   const [showFormula, setShowFormula] = useState(false);
   const [selectedIntentFilter, setSelectedIntentFilter] = useState<string>("all");
   const [expandedPromptId, setExpandedPromptId] = useState<string | null>(null);
+  const [monitoringAssignment, setMonitoringAssignment] = useState<Awaited<ReturnType<typeof initializeMonitoringCta>> | undefined>(
+    process.env.NEXT_PUBLIC_FLAGSMITH_ENVIRONMENT_KEY?.trim() ? undefined : null,
+  );
+  const monitoringCta = useRef<HTMLDivElement>(null);
+  const completed = report.status === "completed";
+  const monitoringPending = completed && monitoringAssignment === undefined;
+  const monitoringLabel = completed && monitoringAssignment?.treatment
+    ? "Start Monitoring This Site" : "Convert to Monitored Project";
+
+  useEffect(() => {
+    if (!completed) return;
+    let active = true;
+    const fallback = window.setTimeout(() => setMonitoringAssignment(null), 7000);
+    void initializeMonitoringCta().then(assignment => {
+      if (!active) return;
+      window.clearTimeout(fallback);
+      setMonitoringAssignment(current => current === undefined ? assignment : current);
+    });
+    return () => {
+      active = false;
+      window.clearTimeout(fallback);
+    };
+  }, [completed]);
+
+  useEffect(() => {
+    const target = monitoringCta.current;
+    if (!completed || !monitoringAssignment?.enrollment || !target) return;
+
+    const observer = new IntersectionObserver(([entry]) => {
+      if (entry.isIntersecting && document.visibilityState === "visible") {
+        recordGraderExposure(monitoringAssignment);
+      }
+    }, { rootMargin: "-64px 0px 0px" });
+    observer.observe(target);
+    const refreshVisibility = () => {
+      observer.unobserve(target);
+      observer.observe(target);
+    };
+    document.addEventListener("visibilitychange", refreshVisibility);
+    return () => {
+      observer.disconnect();
+      document.removeEventListener("visibilitychange", refreshVisibility);
+    };
+  }, [completed, monitoringAssignment]);
+
+  const recordMonitoringClick = () => {
+    if (!completed || !monitoringAssignment?.enrollment || document.visibilityState !== "visible") return;
+    const bounds = monitoringCta.current?.getBoundingClientRect();
+    if (bounds && bounds.bottom > 64 && bounds.top < window.innerHeight) {
+      // A keyboard or pointer activation can arrive before the observer callback.
+      recordGraderExposure(monitoringAssignment);
+    }
+    recordMonitoringCtaClick(monitoringAssignment);
+  };
 
   const gradeInfo = GRADE_STYLES[report.grade] || GRADE_STYLES.F;
 
@@ -773,11 +828,14 @@ export function GraderReport({
           </p>
         </div>
 
-        <div className="flex items-center gap-3 shrink-0">
+        <div ref={monitoringCta} inert={monitoringPending} className={`flex items-center gap-3 shrink-0${monitoringPending ? " invisible" : ""}`}>
           {onConvert ? (
             <button
               type="button"
-              onClick={onConvert}
+              onClick={() => {
+                recordMonitoringClick();
+                onConvert();
+              }}
               disabled={converting}
               className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-primary hover:bg-primary/90 text-primary-foreground text-sm font-semibold shadow transition-all disabled:opacity-50"
             >
@@ -786,16 +844,17 @@ export function GraderReport({
               ) : (
                 <Sparkles className="w-4 h-4 text-primary-foreground" />
               )}
-              <span>Convert to Monitored Project</span>
+              <span>{monitoringLabel}</span>
               <ArrowRight className="w-4 h-4" />
             </button>
           ) : (
             <Link
               href={`/onboarding?fromGrader=${report.shareToken}`}
+              onClick={recordMonitoringClick}
               className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-primary hover:bg-primary/90 text-primary-foreground text-sm font-semibold shadow transition-all"
             >
               <Sparkles className="w-4 h-4 text-primary-foreground" />
-              <span>Convert to Monitored Project</span>
+              <span>{monitoringLabel}</span>
               <ArrowRight className="w-4 h-4" />
             </Link>
           )}

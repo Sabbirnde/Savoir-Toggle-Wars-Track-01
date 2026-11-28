@@ -17,6 +17,14 @@ We tested whether a sample report on the public AI Search Grader increases accep
 
 The sample preview improved acceptance by **9.31 percentage points** in the 600 scripted visits. All audits used local response fixtures. The run recovered the effect built into the visitor model. The 24 preview-dependent submissions account for 7.895 points of the lift. The remaining 1.414 points came from the difference in ready visitors across the two arms. Estimating customer impact requires human traffic.
 
+![Measured Flagsmith Track 01 results showing 21.28% control acceptance (63/296) versus 30.59% sample preview acceptance (93/304), +9.31 percentage point lift (+43.73% relative), 95% credible interval +3.87% to +83.60%, zero guardrail errors, and the 160-visit variant-blind validation](docs/track-01/experiment-results.png)
+
+### What changed in the UI
+
+| Control (`standard`) — existing grader | Treatment (`sample-preview`) — sample report preview |
+| :---: | :---: |
+| ![Control variant showing the existing Savoir AI Search Grader form without a sample report preview](docs/track-01-baseline/desktop-form.png) | ![Treatment variant showing the read-only Example audit report card above the Savoir AI Search Grader form](docs/track-01/treatment-form.png) |
+
 [![Watch the Savoir Track 01 demo on YouTube](https://i.ytimg.com/vi/ZbAGy2sjzio/hqdefault.jpg)](https://youtu.be/ZbAGy2sjzio)
 
 [![Watch on YouTube](https://img.shields.io/badge/Watch%20on%20YouTube-FF0000?style=for-the-badge&logo=youtube&logoColor=white)](https://youtu.be/ZbAGy2sjzio)
@@ -24,6 +32,14 @@ The sample preview improved acceptance by **9.31 percentage points** in the 600 
 [Download the captioned demo video](docs/track-01/savoir-track-01-demo.webm) · [Experiment protocol and measured results](test.md) · [Final Flagsmith export](docs/track-01/flagsmith-final.json) · [Execution plan](Savoir%20Track%2001%20A-B%20test%20execution%20plan.md)
 
 We also ran 160 variant-blind validation visits in a separate environment. Flagsmith matched the browser ledger and the credible interval crossed zero. [Validation results and evidence](test.md#variant-blind-validation)
+
+### Key implementation files and live follow-up
+
+- **Flagsmith SDK & 10-minute attribution window:** [client/lib/grader-flagsmith.ts](client/lib/grader-flagsmith.ts)
+- **Grader variants & submit outcome events:** [client/app/grader/page.tsx](client/app/grader/page.tsx)
+- **Playwright scripted visitor runner:** [client/scripts/grader-experiment.mjs](client/scripts/grader-experiment.mjs)
+- **Frozen snapshot & ledger verifier:** [client/scripts/verify-track-01-evidence.mjs](client/scripts/verify-track-01-evidence.mjs)
+- **Live deployment & second experiment:** Try the [deployed AI Search Grader](https://savoir-client.sabbirhossainnde.workers.dev/grader) and see the live real-visitor monitoring CTA pilot (`1642`) in [docs/monitoring-cta-experiment.md](docs/monitoring-cta-experiment.md)
 
 To reproduce, create a fresh Flagsmith environment with a connected warehouse. Configure the enabled multivariate flag with default value `standard` and treatment key and value `sample-preview`. Create Occurrence metrics for `savoir_grader_audit_accepted` and `savoir_grader_audit_submit_error`. Start the experiment with 100% enrollment and a 50/50 split. Set the acceptance metric to increase and the submit-error guardrail to should not increase.
 

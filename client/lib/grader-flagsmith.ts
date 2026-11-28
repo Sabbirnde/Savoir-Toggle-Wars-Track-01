@@ -1,27 +1,31 @@
 import type { createFlagsmithInstance } from "@flagsmith/flagsmith";
 
-const flagName = "savoir_grader_report_preview";
+const previewFlag = "savoir_grader_report_preview";
+const monitoringFlag = "savoir_grader_monitoring_cta";
 const identityKey = "savoir:grader:visitor";
 const attributionWindowMs = 10 * 60 * 1000;
 
-type GraderAssignment = {
-  showPreview: boolean;
+type Assignment = {
+  treatment: boolean;
   enrollment?: {
     client: ReturnType<typeof createFlagsmithInstance>;
+    flagName: string;
     experimentId: number;
     exposureKey: string;
-    variant: "control" | "sample-preview";
+    variant: string;
   };
 };
 
-let initialization: Promise<GraderAssignment | null> | undefined;
+let initialization: Promise<{ client: ReturnType<typeof createFlagsmithInstance>; identity: string } | null> | undefined;
+let refreshing: Promise<void> | undefined;
 
-export function initializeGraderFlagsmith(): Promise<GraderAssignment | null> {
+async function getAssignment(flagName: string, treatmentValue: string, refreshExisting = false): Promise<Assignment | null> {
   const environmentID = process.env.NEXT_PUBLIC_FLAGSMITH_ENVIRONMENT_KEY?.trim();
-  if (!environmentID) return Promise.resolve(null);
+  if (!environmentID) return null;
 
+  const refresh = refreshExisting && initialization !== undefined;
   initialization ??= import("@flagsmith/flagsmith")
-    .then(async ({ createFlagsmithInstance }): Promise<GraderAssignment | null> => {
+    .then(async ({ createFlagsmithInstance }) => {
       let identity = localStorage.getItem(identityKey);
       if (!identity) {
         identity = crypto.randomUUID();
@@ -29,22 +33,7 @@ export function initializeGraderFlagsmith(): Promise<GraderAssignment | null> {
       }
       const client = createFlagsmithInstance();
       await client.init({ environmentID, identity, enableEvents: true });
-      const flag = client.getAllFlags()[flagName];
-      if (!flag?.enabled || (flag.value !== "standard" && flag.value !== "sample-preview")) {
-        return null;
-      }
-      const showPreview = flag.value === "sample-preview";
-      const variant = showPreview ? "sample-preview" : "control";
-      if (!flag.experiment?.inExperiment || flag.variant !== variant) return { showPreview };
-      return {
-        showPreview,
-        enrollment: {
-          client,
-          experimentId: flag.experiment.id,
-          variant,
-          exposureKey: `savoir:grader:exposure:${environmentID}:${flag.experiment.id}:${identity}`,
-        },
-      };
+      return { client, identity };
     })
     .catch(() => {
       initialization = undefined;
@@ -52,17 +41,54 @@ export function initializeGraderFlagsmith(): Promise<GraderAssignment | null> {
       return null;
     });
 
-  return initialization;
+  const session = await initialization;
+  if (!session) return null;
+  const { client, identity } = session;
+  if (refresh) {
+    refreshing ??= client.getFlags().finally(() => {
+      refreshing = undefined;
+    });
+    try {
+      await refreshing;
+    } catch {
+      console.warn("Flagsmith could not refresh the grader flags.");
+      return null;
+    }
+  }
+  const flag = client.getAllFlags()[flagName];
+  if (!flag?.enabled || (flag.value !== "standard" && flag.value !== treatmentValue)) return null;
+  const treatment = flag.value === treatmentValue;
+  const variant = treatment ? treatmentValue : "control";
+  return {
+    treatment,
+    enrollment: flag.experiment?.inExperiment && flag.variant === variant ? {
+      client,
+      flagName,
+      experimentId: flag.experiment.id,
+      variant,
+      exposureKey: `savoir:grader:exposure:${environmentID}:${flag.experiment.id}:${identity}`,
+    } : undefined,
+  };
 }
 
-export function recordGraderExposure(assignment: GraderAssignment) {
+export async function initializeGraderFlagsmith() {
+  const assignment = await getAssignment(previewFlag, "sample-preview");
+  return assignment && { ...assignment, showPreview: assignment.treatment };
+}
+
+export function initializeMonitoringCta() {
+  // The visitor may have opened the form before this experiment started.
+  return getAssignment(monitoringFlag, "start-monitoring", true);
+}
+
+export function recordGraderExposure(assignment: Assignment) {
   const enrollment = assignment.enrollment;
   if (!enrollment) return;
 
   try {
     if (localStorage.getItem(enrollment.exposureKey) !== null) return;
     localStorage.setItem(enrollment.exposureKey, `${enrollment.variant}:${Date.now()}`);
-    enrollment.client.trackExposureEvent(flagName, {
+    enrollment.client.trackExposureEvent(enrollment.flagName, {
       value: enrollment.variant,
       metadata: { experiment_id: enrollment.experimentId },
     });
@@ -72,7 +98,7 @@ export function recordGraderExposure(assignment: GraderAssignment) {
   }
 }
 
-export function recordGraderOutcome(assignment: GraderAssignment | null | undefined, accepted: boolean) {
+function recordOutcome(assignment: Assignment | null | undefined, event: string) {
   const enrollment = assignment?.enrollment;
   if (!enrollment) return;
 
@@ -83,9 +109,17 @@ export function recordGraderOutcome(assignment: GraderAssignment | null | undefi
     const elapsed = Date.now() - Number(timestamp);
     if (variant !== enrollment.variant || !Number.isFinite(elapsed) || elapsed < 0 || elapsed > attributionWindowMs) return;
 
-    enrollment.client.trackEvent(accepted ? "savoir_grader_audit_accepted" : "savoir_grader_audit_submit_error");
+    enrollment.client.trackEvent(event);
     void enrollment.client.flushEvents().catch(() => undefined);
   } catch {
     // Experiment telemetry must leave the grader usable.
   }
+}
+
+export function recordGraderOutcome(assignment: Assignment | null | undefined, accepted: boolean) {
+  recordOutcome(assignment, accepted ? "savoir_grader_audit_accepted" : "savoir_grader_audit_submit_error");
+}
+
+export function recordMonitoringCtaClick(assignment: Assignment | null | undefined) {
+  recordOutcome(assignment, "savoir_grader_monitoring_cta_clicked");
 }

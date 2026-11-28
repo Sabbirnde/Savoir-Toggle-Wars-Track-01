@@ -193,12 +193,12 @@ node scripts/grader-experiment.mjs --experiment 1384 --seed smoke-runner-v1 --vi
 
 On Nov 27 at 5:02 PM Dhaka time, the dry run finished all 16 scheduled visits with zero failures. Live ingestion accepted 9 control exposures and 7 preview exposures, with two accepted audits per arm. All three profiles ran, including a visitor who submitted after seeing the sample output. The seed fixes the profile schedule. Fresh identities receive new assignments from Flagsmith on each run. This small Smoke cohort validates the runner.
 
-- [ ] Confirm the demo base URL, measured environment, active experiment, and fixture routes together. Check that fixture handling blocks live Savoir audit requests and leaves Flagsmith traffic live.
-- [ ] Generate the 600-entry visitor schedule before starting. Store the index, synthetic ID, and seeded profile for each entry. Let Flagsmith supply the arm when each browser visits.
-- [ ] Start the runner with bounded concurrency proven during smoke testing. For each browser, install fixtures, load `/grader`, wait for assignment and the shared marker, and perform the scheduled profile's actions.
-- [ ] Capture the response outcome when the profile submits. Give every context time to flush telemetry, then close it and write the visitor's ledger row. Record timeouts or assignment failures explicitly and keep their original rows.
-- [ ] Monitor execution progress, request failures, fallback visits, and batch delivery while the runner is active. If the run becomes unusable, record when it was interrupted and why. Keep the cohort, allocation, and seed fixed when interpreting a completed run.
-- [ ] After the final context, write the enrollment cutoff and final attribution cutoff. Refresh results after the data settles. Capture per-arm exposures, metric rates, excluded identities, and the dashboard timestamp before ending the experiment.
+- [x] Confirm the demo base URL, measured environment, active experiment, and fixture routes together. Check that fixture handling blocks live Savoir audit requests and leaves Flagsmith traffic live.
+- [x] Generate the 600-entry visitor schedule before starting. Store the index, synthetic ID, and seeded profile for each entry. Let Flagsmith supply the arm when each browser visits.
+- [x] Start the runner with bounded concurrency proven during smoke testing. For each browser, install fixtures, load `/grader`, wait for assignment and the shared marker, and perform the scheduled profile's actions.
+- [x] Capture the response outcome when the profile submits. Give every context time to flush telemetry, then close it and write the visitor's ledger row. Record timeouts or assignment failures explicitly and keep their original rows.
+- [x] Monitor execution progress, request failures, fallback visits, and batch delivery while the runner is active. If the run becomes unusable, record when it was interrupted and why. Keep the cohort, allocation, and seed fixed when interpreting a completed run.
+- [x] After the final context, write the enrollment cutoff and final attribution cutoff. Refresh results after the data settles. Capture per-arm exposures, metric rates, excluded identities, and the dashboard timestamp before ending the experiment.
 
 Suggested ledger fields are `visitor_index`, `synthetic_id`, `profile`, `assigned_arm`, `first_exposure_at`, `submit_outcome`, `submit_response_at`, `event_delivery_status`, and `failure_reason`. Include aggregate evidence and the run manifest in the submission. Keep the per-visitor ledger available for reconciliation.
 
@@ -236,6 +236,6 @@ In the demo, show the two variants, a submission through the form, and the Flags
 ### 7.1 Final submission checklist
 
 - [ ] Open the README from the public repo and follow its setup and runner steps from a clean checkout.
-- [ ] Verify the README links to the experiment design and observed result. Include the measured split, counts, decision, and run metadata with an explanation of the scripted behavior.
-- [ ] Record the demo in order. Show the product problem and the two versions, submit the form, show the actual Flagsmith data, then explain the decision and demonstrate rollout only if it passed.
+- [x] Verify the README links to the experiment design and observed result. Include the measured split, counts, decision, and run metadata with an explanation of the scripted behavior.
+- [x] Record the demo in order. Show the product problem and the two versions, submit the form, show the actual Flagsmith data, then explain the decision and demonstrate rollout only if it passed.
 - [ ] Check that the repo and video both open without team access. Submit before the deadline and verify the dashboard acknowledges the submission.

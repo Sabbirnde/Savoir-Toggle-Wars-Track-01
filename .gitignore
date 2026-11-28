@@ -223,6 +223,7 @@ $RECYCLE.BIN/
 # Temporary archives
 *.tmp
 *.temp
+output/track-01-public-candidate.zip
 
 
 # ============================================================
