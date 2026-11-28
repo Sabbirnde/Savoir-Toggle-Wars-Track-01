@@ -1,0 +1,108 @@
+﻿{
+    "ended_at":  "2026-11-27T11:51:04.159942Z",
+    "status":  "completed",
+    "experiment_id":  1396,
+    "results":  {
+                    "as_of":  "2026-11-27T11:51:04.159942Z",
+                    "last_error_at":  null,
+                    "refresh_requested_at":  "2026-11-27T11:53:00.445752Z",
+                    "payload":  {
+                                    "metrics":  [
+                                                    {
+                                                        "variants":  {
+                                                                         "control":  {
+                                                                                         "n":  296,
+                                                                                         "sum":  63.0,
+                                                                                         "sum_squares":  63.0
+                                                                                     },
+                                                                         "sample-preview":  {
+                                                                                                "n":  304,
+                                                                                                "sum":  93.0,
+                                                                                                "sum_squares":  93.0
+                                                                                            }
+                                                                     },
+                                                        "inference":  {
+                                                                          "sample-preview":  {
+                                                                                                 "lift":  0.4373433583959899,
+                                                                                                 "ci_low":  0.03869211719545074,
+                                                                                                 "ci_high":  0.8359945995965291,
+                                                                                                 "chance_to_win":  0.9842300363874057
+                                                                                             }
+                                                                      },
+                                                        "metric_id":  1436,
+                                                        "conversions_timeseries":  {
+                                                                                       "points":  [
+                                                                                                      {
+                                                                                                          "bucket":  "2026-11-27T11:00:00+00:00",
+                                                                                                          "converted_identities":  {
+                                                                                                                                       "control":  63,
+                                                                                                                                       "sample-preview":  93
+                                                                                                                                   }
+                                                                                                      }
+                                                                                                  ],
+                                                                                       "granularity":  "hour"
+                                                                                   }
+                                                    },
+                                                    {
+                                                        "variants":  {
+                                                                         "control":  {
+                                                                                         "n":  296,
+                                                                                         "sum":  0.0,
+                                                                                         "sum_squares":  0.0
+                                                                                     },
+                                                                         "sample-preview":  {
+                                                                                                "n":  304,
+                                                                                                "sum":  0.0,
+                                                                                                "sum_squares":  0.0
+                                                                                            }
+                                                                     },
+                                                        "inference":  {
+                                                                          "sample-preview":  null
+                                                                      },
+                                                        "metric_id":  1437,
+                                                        "conversions_timeseries":  {
+                                                                                       "points":  [
+
+                                                                                                  ],
+                                                                                       "granularity":  "hour"
+                                                                                   }
+                                                    }
+                                                ],
+                                    "srm_p_value":  null,
+                                    "exposures_timeseries":  {
+                                                                 "points":  [
+                                                                                {
+                                                                                    "bucket":  "2026-11-27T11:00:00+00:00",
+                                                                                    "new_identities":  {
+                                                                                                           "control":  296,
+                                                                                                           "sample-preview":  304
+                                                                                                       }
+                                                                                }
+                                                                            ],
+                                                                 "granularity":  "hour"
+                                                             }
+                                },
+                    "is_final":  true
+                },
+    "exposures":  {
+                      "as_of":  "2026-11-27T11:51:04.159942Z",
+                      "last_error_at":  null,
+                      "refresh_requested_at":  "2026-11-27T11:52:59.065433Z",
+                      "payload":  {
+                                      "timeseries":  {
+                                                         "points":  [
+                                                                        {
+                                                                            "bucket":  "2026-11-27T11:00:00+00:00",
+                                                                            "new_identities":  {
+                                                                                                   "control":  296,
+                                                                                                   "sample-preview":  304
+                                                                                               }
+                                                                        }
+                                                                    ],
+                                                         "granularity":  "hour"
+                                                     },
+                                      "excluded_identities":  0
+                                  },
+                      "is_final":  true
+                  }
+}

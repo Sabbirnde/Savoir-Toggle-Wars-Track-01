@@ -1,0 +1,110 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "savoir-api",
+  "account_id": "3c225bce30e4ce525603075390e32471",
+  "main": "cloudflare/container-worker.ts",
+  "compatibility_date": "2026-11-18",
+  "compatibility_flags": ["nodejs_compat"],
+  "workers_dev": true,
+  "limits": {
+    "cpu_ms": 300000,
+  },
+  "observability": {
+    "enabled": true,
+  },
+  "triggers": {
+    "crons": ["* * * * *"],
+  },
+  "durable_objects": {
+    "bindings": [
+      {
+        "name": "SECURITY_STATE",
+        "class_name": "SecurityState",
+      },
+      {
+        "name": "API_CONTAINER",
+        "class_name": "ApiContainer",
+      },
+      {
+        "name": "FRONTEND_CONTAINER",
+        "class_name": "FrontendContainer",
+      },
+    ],
+  },
+  "migrations": [
+    {
+      "tag": "v1",
+      "new_sqlite_classes": ["SecurityState"],
+    },
+    {
+      "tag": "v2-containers",
+      "new_sqlite_classes": ["ApiContainer", "FrontendContainer"],
+    },
+  ],
+  "queues": {
+    "producers": [
+      {
+        "binding": "PLATFORM_JOBS",
+        "queue": "savoir-platform-jobs",
+      },
+      {
+        "binding": "MONITORING_JOBS",
+        "queue": "savoir-monitoring-jobs",
+      },
+    ],
+    "consumers": [
+      {
+        "queue": "savoir-platform-jobs",
+        "max_batch_size": 1,
+        "max_concurrency": 1,
+        "max_retries": 3,
+        "dead_letter_queue": "savoir-dead-letter",
+      },
+      {
+        "queue": "savoir-monitoring-jobs",
+        "max_batch_size": 1,
+        "max_concurrency": 1,
+        "max_retries": 3,
+        "dead_letter_queue": "savoir-dead-letter",
+      },
+    ],
+  },
+  "vars": {
+    "API_RUNTIME": "container",
+    "CONTAINER_RELEASE": "docker-20261126-v1",
+    "ACTIVE_CONTAINER_RELEASE": "docker-20261126-v1",
+    "PREVIOUS_CONTAINER_RELEASE": "docker-20261125-v2",
+  },
+  "containers": [
+    {
+      "class_name": "ApiContainer",
+      "scheduling_policy": "durable_object",
+      "images": {
+        "base": {
+          "dockerfile": "./Dockerfile",
+          "build_context": ".",
+        },
+        "previous": {
+          "image": "registry.cloudflare.com/3c225bce30e4ce525603075390e32471/savoir-api-apicontainer-base@sha256:df067763ef23594cc217d6e7c4542aec5fc7904b38b61c395ecd786ce9a3ae53",
+        },
+      },
+    },
+    {
+      "class_name": "FrontendContainer",
+      "scheduling_policy": "durable_object",
+      "images": {
+        "base": {
+          "dockerfile": "../client/Dockerfile",
+          "build_context": "../client",
+          "build_vars": {
+            "API_ORIGIN": "https://savoir-api.sabbirhossainnde.workers.dev",
+            "NEXT_PUBLIC_SITE_URL": "https://savoir-client.sabbirhossainnde.workers.dev",
+          },
+        },
+        "previous": {
+          "image": "registry.cloudflare.com/3c225bce30e4ce525603075390e32471/savoir-api-frontendcontainer-base@sha256:991fc663800ccfcbb8f6198eac9c5f57c64c9cee95597bf4e47dbc2eba4da5b7",
+        },
+      },
+    },
+  ],
+}

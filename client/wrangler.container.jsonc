@@ -1,0 +1,10 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "savoir-client",
+  "account_id": "3c225bce30e4ce525603075390e32471",
+  "main": "container-proxy.ts",
+  "compatibility_date": "2026-11-18",
+  "workers_dev": true,
+  "observability": { "enabled": true },
+  "services": [{ "binding": "FRONTEND_SERVICE", "service": "savoir-api", "entrypoint": "FrontendEntrypoint" }]
+}

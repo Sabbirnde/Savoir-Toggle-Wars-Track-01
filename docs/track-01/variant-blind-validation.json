@@ -1,0 +1,1058 @@
+﻿{
+    "model":  "variant-blind",
+    "seed":  "savoir-track01-variant-blind-v1",
+    "visitors":  160,
+    "fixtureVersion":  1,
+    "runId":  "f28e6e27-039a-4da7-a443-283ac2853bc7",
+    "checkoutBaseCommit":  "4f0b1e35bf988bd03188c785e8c1df391a470843",
+    "runnerSha256":  "81AA662D00A1C5C058BF4E70862F5C08A8386D04D84A8465CB92975B0DF4AA85",
+    "graderPageSha256":  "785C8A13E742183ADE20A6AAF88A55C8860B9A2393186D06AB01934F87E2D3A6",
+    "flagsmithClientSha256":  "A507AB344446C6AE83B041E2EC2B513A83C414CC0D6E57158AEEC69A9DDA9367",
+    "acceptedMetricId":  1681,
+    "snapshot":  {
+                     "experiment_id":  1650,
+                     "status":  "completed",
+                     "ended_at":  "2026-11-28T10:55:54.225015Z",
+                     "results":  {
+                                     "as_of":  "2026-11-28T10:55:54.225015Z",
+                                     "last_error_at":  null,
+                                     "refresh_requested_at":  "2026-11-28T10:55:59.660676Z",
+                                     "payload":  {
+                                                     "metrics":  [
+                                                                     {
+                                                                         "variants":  {
+                                                                                          "control":  {
+                                                                                                          "n":  83,
+                                                                                                          "sum":  17.0,
+                                                                                                          "sum_squares":  17.0
+                                                                                                      },
+                                                                                          "sample-preview":  {
+                                                                                                                 "n":  77,
+                                                                                                                 "sum":  18.0,
+                                                                                                                 "sum_squares":  18.0
+                                                                                                             }
+                                                                                      },
+                                                                         "inference":  {
+                                                                                           "sample-preview":  {
+                                                                                                                  "lift":  0.14132925897631782,
+                                                                                                                  "ci_low":  -0.5315264659285726,
+                                                                                                                  "ci_high":  0.8141849838812083,
+                                                                                                                  "chance_to_win":  0.6597124691592606
+                                                                                                              }
+                                                                                       },
+                                                                         "metric_id":  1681,
+                                                                         "conversions_timeseries":  {
+                                                                                                        "points":  [
+                                                                                                                       {
+                                                                                                                           "bucket":  "2026-11-28T10:00:00+00:00",
+                                                                                                                           "converted_identities":  {
+                                                                                                                                                        "control":  17,
+                                                                                                                                                        "sample-preview":  18
+                                                                                                                                                    }
+                                                                                                                       }
+                                                                                                                   ],
+                                                                                                        "granularity":  "hour"
+                                                                                                    }
+                                                                     }
+                                                                 ],
+                                                     "srm_p_value":  null,
+                                                     "exposures_timeseries":  {
+                                                                                  "points":  [
+                                                                                                 {
+                                                                                                     "bucket":  "2026-11-28T10:00:00+00:00",
+                                                                                                     "new_identities":  {
+                                                                                                                            "control":  83,
+                                                                                                                            "sample-preview":  77
+                                                                                                                        }
+                                                                                                 }
+                                                                                             ],
+                                                                                  "granularity":  "hour"
+                                                                              }
+                                                 },
+                                     "is_final":  true
+                                 },
+                     "exposures":  {
+                                       "as_of":  "2026-11-28T10:55:54.225015Z",
+                                       "last_error_at":  null,
+                                       "refresh_requested_at":  "2026-11-28T10:55:57.957952Z",
+                                       "payload":  {
+                                                       "timeseries":  {
+                                                                          "points":  [
+                                                                                         {
+                                                                                             "bucket":  "2026-11-28T10:00:00+00:00",
+                                                                                             "new_identities":  {
+                                                                                                                    "control":  83,
+                                                                                                                    "sample-preview":  77
+                                                                                                                }
+                                                                                         }
+                                                                                     ],
+                                                                          "granularity":  "hour"
+                                                                      },
+                                                       "excluded_identities":  0
+                                                   },
+                                       "is_final":  true
+                                   }
+                 },
+    "rows":  [
+                 {
+                     "index":  0,
+                     "arm":  "control",
+                     "profile":  "ready",
+                     "accepted":  true
+                 },
+                 {
+                     "index":  1,
+                     "arm":  "sample-preview",
+                     "profile":  "ready",
+                     "accepted":  true
+                 },
+                 {
+                     "index":  2,
+                     "arm":  "control",
+                     "profile":  "browsing",
+                     "accepted":  false
+                 },
+                 {
+                     "index":  3,
+                     "arm":  "sample-preview",
+                     "profile":  "browsing",
+                     "accepted":  false
+                 },
+                 {
+                     "index":  4,
+                     "arm":  "sample-preview",
+                     "profile":  "browsing",
+                     "accepted":  false
+                 },
+                 {
+                     "index":  5,
+                     "arm":  "control",
+                     "profile":  "browsing",
+                     "accepted":  false
+                 },
+                 {
+                     "index":  6,
+                     "arm":  "control",
+                     "profile":  "browsing",
+                     "accepted":  false
+                 },
+                 {
+                     "index":  7,
+                     "arm":  "sample-preview",
+                     "profile":  "ready",
+                     "accepted":  true
+                 },
+                 {
+                     "index":  8,
+                     "arm":  "control",
+                     "profile":  "ready",
+                     "accepted":  true
+                 },
+                 {
+                     "index":  9,
+                     "arm":  "sample-preview",
+                     "profile":  "browsing",
+                     "accepted":  false
+                 },
+                 {
+                     "index":  10,
+                     "arm":  "sample-preview",
+                     "profile":  "ready",
+                     "accepted":  true
+                 },
+                 {
+                     "index":  11,
+                     "arm":  "sample-preview",
+                     "profile":  "ready",
+                     "accepted":  true
+                 },
+                 {
+                     "index":  12,
+                     "arm":  "control",
+                     "profile":  "ready",
+                     "accepted":  true
+                 },
+                 {
+                     "index":  13,
+                     "arm":  "control",
+                     "profile":  "browsing",
+                     "accepted":  false
+                 },
+                 {
+                     "index":  14,
+                     "arm":  "sample-preview",
+                     "profile":  "browsing",
+                     "accepted":  false
+                 },
+                 {
+                     "index":  15,
+                     "arm":  "control",
+                     "profile":  "ready",
+                     "accepted":  true
+                 },
+                 {
+                     "index":  16,
+                     "arm":  "sample-preview",
+                     "profile":  "browsing",
+                     "accepted":  false
+                 },
+                 {
+                     "index":  17,
+                     "arm":  "control",
+                     "profile":  "browsing",
+                     "accepted":  false
+                 },
+                 {
+                     "index":  18,
+                     "arm":  "sample-preview",
+                     "profile":  "browsing",
+                     "accepted":  false
+                 },
+                 {
+                     "index":  19,
+                     "arm":  "control",
+                     "profile":  "browsing",
+                     "accepted":  false
+                 },
+                 {
+                     "index":  20,
+                     "arm":  "sample-preview",
+                     "profile":  "ready",
+                     "accepted":  true
+                 },
+                 {
+                     "index":  21,
+                     "arm":  "control",
+                     "profile":  "browsing",
+                     "accepted":  false
+                 },
+                 {
+                     "index":  22,
+                     "arm":  "sample-preview",
+                     "profile":  "browsing",
+                     "accepted":  false
+                 },
+                 {
+                     "index":  23,
+                     "arm":  "sample-preview",
+                     "profile":  "browsing",
+                     "accepted":  false
+                 },
+                 {
+                     "index":  24,
+                     "arm":  "sample-preview",
+                     "profile":  "browsing",
+                     "accepted":  false
+                 },
+                 {
+                     "index":  25,
+                     "arm":  "sample-preview",
+                     "profile":  "browsing",
+                     "accepted":  false
+                 },
+                 {
+                     "index":  26,
+                     "arm":  "control",
+                     "profile":  "browsing",
+                     "accepted":  false
+                 },
+                 {
+                     "index":  27,
+                     "arm":  "control",
+                     "profile":  "browsing",
+                     "accepted":  false
+                 },
+                 {
+                     "index":  28,
+                     "arm":  "control",
+                     "profile":  "ready",
+                     "accepted":  true
+                 },
+                 {
+                     "index":  29,
+                     "arm":  "sample-preview",
+                     "profile":  "browsing",
+                     "accepted":  false
+                 },
+                 {
+                     "index":  30,
+                     "arm":  "sample-preview",
+                     "profile":  "ready",
+                     "accepted":  true
+                 },
+                 {
+                     "index":  31,
+                     "arm":  "sample-preview",
+                     "profile":  "browsing",
+                     "accepted":  false
+                 },
+                 {
+                     "index":  32,
+                     "arm":  "control",
+                     "profile":  "browsing",
+                     "accepted":  false
+                 },
+                 {
+                     "index":  33,
+                     "arm":  "control",
+                     "profile":  "browsing",
+                     "accepted":  false
+                 },
+                 {
+                     "index":  34,
+                     "arm":  "control",
+                     "profile":  "browsing",
+                     "accepted":  false
+                 },
+                 {
+                     "index":  35,
+                     "arm":  "sample-preview",
+                     "profile":  "browsing",
+                     "accepted":  false
+                 },
+                 {
+                     "index":  36,
+                     "arm":  "control",
+                     "profile":  "browsing",
+                     "accepted":  false
+                 },
+                 {
+                     "index":  37,
+                     "arm":  "sample-preview",
+                     "profile":  "browsing",
+                     "accepted":  false
+                 },
+                 {
+                     "index":  38,
+                     "arm":  "sample-preview",
+                     "profile":  "browsing",
+                     "accepted":  false
+                 },
+                 {
+                     "index":  39,
+                     "arm":  "control",
+                     "profile":  "ready",
+                     "accepted":  true
+                 },
+                 {
+                     "index":  40,
+                     "arm":  "control",
+                     "profile":  "ready",
+                     "accepted":  true
+                 },
+                 {
+                     "index":  41,
+                     "arm":  "sample-preview",
+                     "profile":  "browsing",
+                     "accepted":  false
+                 },
+                 {
+                     "index":  42,
+                     "arm":  "sample-preview",
+                     "profile":  "browsing",
+                     "accepted":  false
+                 },
+                 {
+                     "index":  43,
+                     "arm":  "sample-preview",
+                     "profile":  "browsing",
+                     "accepted":  false
+                 },
+                 {
+                     "index":  44,
+                     "arm":  "sample-preview",
+                     "profile":  "browsing",
+                     "accepted":  false
+                 },
+                 {
+                     "index":  45,
+                     "arm":  "control",
+                     "profile":  "browsing",
+                     "accepted":  false
+                 },
+                 {
+                     "index":  46,
+                     "arm":  "control",
+                     "profile":  "browsing",
+                     "accepted":  false
+                 },
+                 {
+                     "index":  47,
+                     "arm":  "sample-preview",
+                     "profile":  "browsing",
+                     "accepted":  false
+                 },
+                 {
+                     "index":  48,
+                     "arm":  "control",
+                     "profile":  "browsing",
+                     "accepted":  false
+                 },
+                 {
+                     "index":  49,
+                     "arm":  "sample-preview",
+                     "profile":  "browsing",
+                     "accepted":  false
+                 },
+                 {
+                     "index":  50,
+                     "arm":  "sample-preview",
+                     "profile":  "browsing",
+                     "accepted":  false
+                 },
+                 {
+                     "index":  51,
+                     "arm":  "control",
+                     "profile":  "ready",
+                     "accepted":  true
+                 },
+                 {
+                     "index":  52,
+                     "arm":  "control",
+                     "profile":  "browsing",
+                     "accepted":  false
+                 },
+                 {
+                     "index":  53,
+                     "arm":  "sample-preview",
+                     "profile":  "browsing",
+                     "accepted":  false
+                 },
+                 {
+                     "index":  54,
+                     "arm":  "sample-preview",
+                     "profile":  "browsing",
+                     "accepted":  false
+                 },
+                 {
+                     "index":  55,
+                     "arm":  "control",
+                     "profile":  "browsing",
+                     "accepted":  false
+                 },
+                 {
+                     "index":  56,
+                     "arm":  "control",
+                     "profile":  "ready",
+                     "accepted":  true
+                 },
+                 {
+                     "index":  57,
+                     "arm":  "sample-preview",
+                     "profile":  "browsing",
+                     "accepted":  false
+                 },
+                 {
+                     "index":  58,
+                     "arm":  "control",
+                     "profile":  "browsing",
+                     "accepted":  false
+                 },
+                 {
+                     "index":  59,
+                     "arm":  "control",
+                     "profile":  "browsing",
+                     "accepted":  false
+                 },
+                 {
+                     "index":  60,
+                     "arm":  "sample-preview",
+                     "profile":  "browsing",
+                     "accepted":  false
+                 },
+                 {
+                     "index":  61,
+                     "arm":  "control",
+                     "profile":  "browsing",
+                     "accepted":  false
+                 },
+                 {
+                     "index":  62,
+                     "arm":  "sample-preview",
+                     "profile":  "browsing",
+                     "accepted":  false
+                 },
+                 {
+                     "index":  63,
+                     "arm":  "control",
+                     "profile":  "ready",
+                     "accepted":  true
+                 },
+                 {
+                     "index":  64,
+                     "arm":  "control",
+                     "profile":  "browsing",
+                     "accepted":  false
+                 },
+                 {
+                     "index":  65,
+                     "arm":  "control",
+                     "profile":  "browsing",
+                     "accepted":  false
+                 },
+                 {
+                     "index":  66,
+                     "arm":  "sample-preview",
+                     "profile":  "browsing",
+                     "accepted":  false
+                 },
+                 {
+                     "index":  67,
+                     "arm":  "sample-preview",
+                     "profile":  "browsing",
+                     "accepted":  false
+                 },
+                 {
+                     "index":  68,
+                     "arm":  "sample-preview",
+                     "profile":  "browsing",
+                     "accepted":  false
+                 },
+                 {
+                     "index":  69,
+                     "arm":  "sample-preview",
+                     "profile":  "ready",
+                     "accepted":  true
+                 },
+                 {
+                     "index":  70,
+                     "arm":  "sample-preview",
+                     "profile":  "browsing",
+                     "accepted":  false
+                 },
+                 {
+                     "index":  71,
+                     "arm":  "sample-preview",
+                     "profile":  "browsing",
+                     "accepted":  false
+                 },
+                 {
+                     "index":  72,
+                     "arm":  "control",
+                     "profile":  "browsing",
+                     "accepted":  false
+                 },
+                 {
+                     "index":  73,
+                     "arm":  "control",
+                     "profile":  "browsing",
+                     "accepted":  false
+                 },
+                 {
+                     "index":  74,
+                     "arm":  "sample-preview",
+                     "profile":  "browsing",
+                     "accepted":  false
+                 },
+                 {
+                     "index":  75,
+                     "arm":  "control",
+                     "profile":  "browsing",
+                     "accepted":  false
+                 },
+                 {
+                     "index":  76,
+                     "arm":  "control",
+                     "profile":  "browsing",
+                     "accepted":  false
+                 },
+                 {
+                     "index":  77,
+                     "arm":  "control",
+                     "profile":  "browsing",
+                     "accepted":  false
+                 },
+                 {
+                     "index":  78,
+                     "arm":  "sample-preview",
+                     "profile":  "browsing",
+                     "accepted":  false
+                 },
+                 {
+                     "index":  79,
+                     "arm":  "control",
+                     "profile":  "browsing",
+                     "accepted":  false
+                 },
+                 {
+                     "index":  80,
+                     "arm":  "sample-preview",
+                     "profile":  "ready",
+                     "accepted":  true
+                 },
+                 {
+                     "index":  81,
+                     "arm":  "control",
+                     "profile":  "ready",
+                     "accepted":  true
+                 },
+                 {
+                     "index":  82,
+                     "arm":  "control",
+                     "profile":  "browsing",
+                     "accepted":  false
+                 },
+                 {
+                     "index":  83,
+                     "arm":  "control",
+                     "profile":  "browsing",
+                     "accepted":  false
+                 },
+                 {
+                     "index":  84,
+                     "arm":  "sample-preview",
+                     "profile":  "browsing",
+                     "accepted":  false
+                 },
+                 {
+                     "index":  85,
+                     "arm":  "control",
+                     "profile":  "ready",
+                     "accepted":  true
+                 },
+                 {
+                     "index":  86,
+                     "arm":  "sample-preview",
+                     "profile":  "browsing",
+                     "accepted":  false
+                 },
+                 {
+                     "index":  87,
+                     "arm":  "control",
+                     "profile":  "browsing",
+                     "accepted":  false
+                 },
+                 {
+                     "index":  88,
+                     "arm":  "control",
+                     "profile":  "browsing",
+                     "accepted":  false
+                 },
+                 {
+                     "index":  89,
+                     "arm":  "control",
+                     "profile":  "browsing",
+                     "accepted":  false
+                 },
+                 {
+                     "index":  90,
+                     "arm":  "sample-preview",
+                     "profile":  "ready",
+                     "accepted":  true
+                 },
+                 {
+                     "index":  91,
+                     "arm":  "sample-preview",
+                     "profile":  "browsing",
+                     "accepted":  false
+                 },
+                 {
+                     "index":  92,
+                     "arm":  "sample-preview",
+                     "profile":  "ready",
+                     "accepted":  true
+                 },
+                 {
+                     "index":  93,
+                     "arm":  "sample-preview",
+                     "profile":  "browsing",
+                     "accepted":  false
+                 },
+                 {
+                     "index":  94,
+                     "arm":  "control",
+                     "profile":  "browsing",
+                     "accepted":  false
+                 },
+                 {
+                     "index":  95,
+                     "arm":  "sample-preview",
+                     "profile":  "browsing",
+                     "accepted":  false
+                 },
+                 {
+                     "index":  96,
+                     "arm":  "control",
+                     "profile":  "browsing",
+                     "accepted":  false
+                 },
+                 {
+                     "index":  97,
+                     "arm":  "sample-preview",
+                     "profile":  "ready",
+                     "accepted":  true
+                 },
+                 {
+                     "index":  98,
+                     "arm":  "control",
+                     "profile":  "ready",
+                     "accepted":  true
+                 },
+                 {
+                     "index":  99,
+                     "arm":  "sample-preview",
+                     "profile":  "browsing",
+                     "accepted":  false
+                 },
+                 {
+                     "index":  100,
+                     "arm":  "sample-preview",
+                     "profile":  "ready",
+                     "accepted":  true
+                 },
+                 {
+                     "index":  101,
+                     "arm":  "control",
+                     "profile":  "browsing",
+                     "accepted":  false
+                 },
+                 {
+                     "index":  102,
+                     "arm":  "control",
+                     "profile":  "ready",
+                     "accepted":  true
+                 },
+                 {
+                     "index":  103,
+                     "arm":  "control",
+                     "profile":  "ready",
+                     "accepted":  true
+                 },
+                 {
+                     "index":  104,
+                     "arm":  "control",
+                     "profile":  "browsing",
+                     "accepted":  false
+                 },
+                 {
+                     "index":  105,
+                     "arm":  "control",
+                     "profile":  "browsing",
+                     "accepted":  false
+                 },
+                 {
+                     "index":  106,
+                     "arm":  "control",
+                     "profile":  "browsing",
+                     "accepted":  false
+                 },
+                 {
+                     "index":  107,
+                     "arm":  "control",
+                     "profile":  "browsing",
+                     "accepted":  false
+                 },
+                 {
+                     "index":  108,
+                     "arm":  "sample-preview",
+                     "profile":  "browsing",
+                     "accepted":  false
+                 },
+                 {
+                     "index":  109,
+                     "arm":  "control",
+                     "profile":  "browsing",
+                     "accepted":  false
+                 },
+                 {
+                     "index":  110,
+                     "arm":  "control",
+                     "profile":  "browsing",
+                     "accepted":  false
+                 },
+                 {
+                     "index":  111,
+                     "arm":  "sample-preview",
+                     "profile":  "browsing",
+                     "accepted":  false
+                 },
+                 {
+                     "index":  112,
+                     "arm":  "sample-preview",
+                     "profile":  "browsing",
+                     "accepted":  false
+                 },
+                 {
+                     "index":  113,
+                     "arm":  "sample-preview",
+                     "profile":  "browsing",
+                     "accepted":  false
+                 },
+                 {
+                     "index":  114,
+                     "arm":  "control",
+                     "profile":  "browsing",
+                     "accepted":  false
+                 },
+                 {
+                     "index":  115,
+                     "arm":  "control",
+                     "profile":  "browsing",
+                     "accepted":  false
+                 },
+                 {
+                     "index":  116,
+                     "arm":  "sample-preview",
+                     "profile":  "ready",
+                     "accepted":  true
+                 },
+                 {
+                     "index":  117,
+                     "arm":  "sample-preview",
+                     "profile":  "browsing",
+                     "accepted":  false
+                 },
+                 {
+                     "index":  118,
+                     "arm":  "sample-preview",
+                     "profile":  "browsing",
+                     "accepted":  false
+                 },
+                 {
+                     "index":  119,
+                     "arm":  "control",
+                     "profile":  "browsing",
+                     "accepted":  false
+                 },
+                 {
+                     "index":  120,
+                     "arm":  "control",
+                     "profile":  "browsing",
+                     "accepted":  false
+                 },
+                 {
+                     "index":  121,
+                     "arm":  "sample-preview",
+                     "profile":  "browsing",
+                     "accepted":  false
+                 },
+                 {
+                     "index":  122,
+                     "arm":  "sample-preview",
+                     "profile":  "browsing",
+                     "accepted":  false
+                 },
+                 {
+                     "index":  123,
+                     "arm":  "sample-preview",
+                     "profile":  "browsing",
+                     "accepted":  false
+                 },
+                 {
+                     "index":  124,
+                     "arm":  "sample-preview",
+                     "profile":  "browsing",
+                     "accepted":  false
+                 },
+                 {
+                     "index":  125,
+                     "arm":  "control",
+                     "profile":  "ready",
+                     "accepted":  true
+                 },
+                 {
+                     "index":  126,
+                     "arm":  "control",
+                     "profile":  "browsing",
+                     "accepted":  false
+                 },
+                 {
+                     "index":  127,
+                     "arm":  "control",
+                     "profile":  "browsing",
+                     "accepted":  false
+                 },
+                 {
+                     "index":  128,
+                     "arm":  "control",
+                     "profile":  "browsing",
+                     "accepted":  false
+                 },
+                 {
+                     "index":  129,
+                     "arm":  "sample-preview",
+                     "profile":  "ready",
+                     "accepted":  true
+                 },
+                 {
+                     "index":  130,
+                     "arm":  "control",
+                     "profile":  "browsing",
+                     "accepted":  false
+                 },
+                 {
+                     "index":  131,
+                     "arm":  "control",
+                     "profile":  "browsing",
+                     "accepted":  false
+                 },
+                 {
+                     "index":  132,
+                     "arm":  "control",
+                     "profile":  "browsing",
+                     "accepted":  false
+                 },
+                 {
+                     "index":  133,
+                     "arm":  "control",
+                     "profile":  "browsing",
+                     "accepted":  false
+                 },
+                 {
+                     "index":  134,
+                     "arm":  "sample-preview",
+                     "profile":  "browsing",
+                     "accepted":  false
+                 },
+                 {
+                     "index":  135,
+                     "arm":  "sample-preview",
+                     "profile":  "browsing",
+                     "accepted":  false
+                 },
+                 {
+                     "index":  136,
+                     "arm":  "control",
+                     "profile":  "browsing",
+                     "accepted":  false
+                 },
+                 {
+                     "index":  137,
+                     "arm":  "control",
+                     "profile":  "ready",
+                     "accepted":  true
+                 },
+                 {
+                     "index":  138,
+                     "arm":  "control",
+                     "profile":  "browsing",
+                     "accepted":  false
+                 },
+                 {
+                     "index":  139,
+                     "arm":  "sample-preview",
+                     "profile":  "browsing",
+                     "accepted":  false
+                 },
+                 {
+                     "index":  140,
+                     "arm":  "sample-preview",
+                     "profile":  "ready",
+                     "accepted":  true
+                 },
+                 {
+                     "index":  141,
+                     "arm":  "control",
+                     "profile":  "browsing",
+                     "accepted":  false
+                 },
+                 {
+                     "index":  142,
+                     "arm":  "control",
+                     "profile":  "browsing",
+                     "accepted":  false
+                 },
+                 {
+                     "index":  143,
+                     "arm":  "sample-preview",
+                     "profile":  "browsing",
+                     "accepted":  false
+                 },
+                 {
+                     "index":  144,
+                     "arm":  "sample-preview",
+                     "profile":  "ready",
+                     "accepted":  true
+                 },
+                 {
+                     "index":  145,
+                     "arm":  "sample-preview",
+                     "profile":  "browsing",
+                     "accepted":  false
+                 },
+                 {
+                     "index":  146,
+                     "arm":  "sample-preview",
+                     "profile":  "ready",
+                     "accepted":  true
+                 },
+                 {
+                     "index":  147,
+                     "arm":  "control",
+                     "profile":  "browsing",
+                     "accepted":  false
+                 },
+                 {
+                     "index":  148,
+                     "arm":  "sample-preview",
+                     "profile":  "ready",
+                     "accepted":  true
+                 },
+                 {
+                     "index":  149,
+                     "arm":  "control",
+                     "profile":  "browsing",
+                     "accepted":  false
+                 },
+                 {
+                     "index":  150,
+                     "arm":  "control",
+                     "profile":  "browsing",
+                     "accepted":  false
+                 },
+                 {
+                     "index":  151,
+                     "arm":  "control",
+                     "profile":  "browsing",
+                     "accepted":  false
+                 },
+                 {
+                     "index":  152,
+                     "arm":  "sample-preview",
+                     "profile":  "browsing",
+                     "accepted":  false
+                 },
+                 {
+                     "index":  153,
+                     "arm":  "control",
+                     "profile":  "browsing",
+                     "accepted":  false
+                 },
+                 {
+                     "index":  154,
+                     "arm":  "control",
+                     "profile":  "browsing",
+                     "accepted":  false
+                 },
+                 {
+                     "index":  155,
+                     "arm":  "sample-preview",
+                     "profile":  "browsing",
+                     "accepted":  false
+                 },
+                 {
+                     "index":  156,
+                     "arm":  "control",
+                     "profile":  "browsing",
+                     "accepted":  false
+                 },
+                 {
+                     "index":  157,
+                     "arm":  "control",
+                     "profile":  "browsing",
+                     "accepted":  false
+                 },
+                 {
+                     "index":  158,
+                     "arm":  "sample-preview",
+                     "profile":  "browsing",
+                     "accepted":  false
+                 },
+                 {
+                     "index":  159,
+                     "arm":  "sample-preview",
+                     "profile":  "browsing",
+                     "accepted":  false
+                 }
+             ]
+}
